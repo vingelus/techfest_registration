@@ -10,8 +10,8 @@ participant_count = int(input("\nHow many participants will register? "))
 
 if participant_count <= 0:
     print("Invalid number of participants.")
+    exit()
 else:
-    print()
 
 #Task 2: Collect Participant Information
 
@@ -58,3 +58,15 @@ else:
 
 #Task 5: Track Summary Report
 
+    print("\nParticipants per track: ")
+
+    track_summary = {}
+    for participant in participants:
+        track = participant["track"]
+        if track in track_summary:
+            track_summary[track] += 1
+        else:
+            track_summary[track] = 1
+
+    for track, count in track_summary.items():
+        print(f"{track}: {count}")
