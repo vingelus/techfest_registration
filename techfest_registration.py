@@ -39,3 +39,22 @@ else:
         print("Not enough variety in tracks.")
     else:
         print(", ".join(unique_tracks))
+
+#Task 4: Duplicate Name Detection
+
+    registered_participants = set()
+    duplicates = False
+
+    for participant in participants:
+        name = participant['name']
+        if name in registered_participants:
+            print(f"\nDuplicate name found: {name}")
+            duplicates = True
+            break
+        else:
+            registered_participants.add(name)
+    if not duplicates:
+        print("\nNo duplicate names.")
+
+#Task 5: Track Summary Report
+
